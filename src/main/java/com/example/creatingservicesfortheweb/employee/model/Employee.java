@@ -5,12 +5,16 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
 @Entity
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "employees")
 public class Employee {
 
@@ -20,14 +24,6 @@ public class Employee {
 
     private String name;
 
-    private BigDecimal salary;
-
-    public Employee() {
-    }
-
-    public Employee(String name, BigDecimal salary) {
-        this.name = name;
-        this.salary = salary;
-    }
+    private Integer salary;
 
 }

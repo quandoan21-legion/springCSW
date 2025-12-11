@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FPT Employees</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" href="/css/styles.css">
+</head>
+<body>
+<main class="page">
+    <header>
+        <h1>FPT Employee Directory</h1>
+        <p>Simple web interface on top of the employee services.</p>
+    </header>
+
+    <section th:if="${message}" class="alert"
+             th:classappend="${messageType == 'error'} ? ' alert-error' : ' alert-success'">
+        <p th:text="${message}">Status message</p>
+    </section>
+
+    <section class="card">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Salary</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="employee : ${employees}">
+                    <td th:text="${employee.id}">1</td>
+                    <td th:text="${employee.name}">John Doe</td>
+                    <td th:text="${employee.salary}">$1,200.00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="grid">
+        <article class="card">
+            <h2>Add Employee</h2>
+            <form th:action="@{/employees/add}" method="post">
+                <label>
+                    Name
+                    <input type="text" name="name" required>
+                </label>
+                <label>
+                    Salary
+                    <input type="number" name="salary"  min="0" required>
+                </label>
+                <button type="submit">Add</button>
+            </form>
+        </article>
+
+        <article class="card">
+            <h2>Update Employee</h2>
+            <form th:action="@{/employees/update}" method="post">
+                <label>
+                    Employee ID
+                    <input type="number" name="id" min="1" required>
+                </label>
+                <label>
+                    Name
+                    <input type="text" name="name" required>
+                </label>
+                <label>
+                    Salary
+                    <input type="number" name="salary"   min="0" required>
+                </label>
+                <button type="submit">Update</button>
+            </form>
+        </article>
+    </section>
+</main>
+</body>
+</html>
